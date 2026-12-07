@@ -15,6 +15,7 @@ TEXT = (
 assert 1 <= len(TEXT) <= 800, "entry must fit the 800-character cap"
 assert TEXT.strip(), "entry must be non-empty"
 
+# resolve output path preferring the sandbox /output dir
 out = "/output/entry.txt" if os.path.isdir("/output") else "entry.txt"
 with open(out, "w", encoding="utf-8") as fh:
     fh.write(TEXT + "\n")
